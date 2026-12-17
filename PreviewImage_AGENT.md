@@ -56,3 +56,5 @@ Constraints: original artwork, readable at thumbnail size, one clear focal subje
 `mods/DiscountedRerolls/preview.jpg` extends the reference with feature-specific shop and upgrade refresh symbols plus a reduced coin pile, while keeping the same title treatment, painted texture, and palette.
 
 `mods/EndlessUnlimitedPickupRange/preview.jpg` uses an infinity motif, a magnet, and distant pickups in motion to express its Endless-only long-range pickup behavior, with the shared title band and palette.
+
+`mods/ShopWeaponBan/preview.jpg` shows a shop stall and one weapon across several tier cards under a shared ban mark, keeping the same title treatment and hand-painted palette.

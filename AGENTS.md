@@ -14,6 +14,7 @@
 - `mods/AllStartingWeapons/`：让角色可从所有可用等级及已启用 DLC 武器中选择起始武器。
 - `mods/HeroEditor/`：选两个已解锁角色，临时合并其效果、起始内容和禁用列表。
 - `mods/UnlimitedBans/`：移除游戏自带商店和升级道具箱禁用次数上限。
+- `mods/ShopWeaponBan/`：在商店中允许禁用武器，并同时禁用该武器的所有等级。
 - `mods/EndlessEvolutionPickup/`：第 21 波起保留 EvolutionPickup 的进化果实吸附功能。
 - `mods/EndlessUnlimitedPickupRange/`：第 21 波起保留 Unlimited Pickup Range 的无限距离拾取功能。
 
@@ -36,15 +37,36 @@
 5. 扩展脚本必须 `extends` 游戏 1.2.0.1 中真实存在的 `res://...` 脚本。改 UI 或游戏逻辑前先检查当前版本脚本；不要照抄旧版路径或字段名。
 6. 把 ZIP 打在 `package-root` 中，使 ZIP 根路径从 `mods-unpacked/` 开始，不要多套一层项目目录。
 
-PowerShell 打包范例：
+PowerShell 打包范例（不要用 Windows PowerShell 5.1 的 Compress-Archive，它会把 ZIP 内路径写成 \，Godot 会报 "does not have the correct file structure"）：
 
 ```powershell
 $mod = Join-Path (Get-Location) 'mods\AllStartingWeapons'
+$src = Join-Path $mod 'package-root'
 $zip = Join-Path $mod 'builds\BrotatoMod-AllStartingWeapons-1.1.0.zip'
-Compress-Archive -Path (Join-Path $mod 'package-root\mods-unpacked') -DestinationPath $zip -Force
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+if (Test-Path $zip) { Remove-Item -LiteralPath $zip -Force }
+$fs = [System.IO.File]::Open($zip, [System.IO.FileMode]::CreateNew)
+$archive = New-Object System.IO.Compression.ZipArchive($fs, [System.IO.Compression.ZipArchiveMode]::Create)
+Get-ChildItem -Recurse -File -Path $src | ForEach-Object {
+	$entryName = $_.FullName.Substring($src.Length + 1).Replace('\', '/')
+	$entry = $archive.CreateEntry($entryName, [System.IO.Compression.CompressionLevel]::Optimal)
+	$stream = $entry.Open()
+	$bytes = [System.IO.File]::ReadAllBytes($_.FullName)
+	$stream.Write($bytes, 0, $bytes.Length)
+	$stream.Dispose()
+}
+$archive.Dispose()
+$fs.Dispose()
 ```
 
-打包后检查 ZIP 内包含 `mods-unpacked/<namespace-modname>/manifest.json`、`mod_main.gd` 和扩展脚本。
+打包后检查 ZIP 内包含 `mods-unpacked/<namespace-modname>/manifest.json`、`mod_main.gd` 和扩展脚本，并确认条目名使用 `/`：
+
+```powershell
+$z = [System.IO.Compression.ZipFile]::OpenRead($zip)
+$z.Entries | Where-Object { $_.FullName -like '*\*' }  # 结果必须为空
+$z.Dispose()
+```
 
 ## 本地安装与检查
 

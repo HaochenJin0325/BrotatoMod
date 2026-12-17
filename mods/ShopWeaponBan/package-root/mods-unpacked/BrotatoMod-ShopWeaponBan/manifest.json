@@ -1,0 +1,17 @@
+{
+  "name": "ShopWeaponBan",
+  "namespace": "BrotatoMod",
+  "version_number": "1.0.1",
+  "description": "Allows weapons to be banned from the shop with the game's ban feature.",
+  "website_url": "",
+  "dependencies": [],
+  "extra": {
+    "godot": {
+      "incompatibilities": [],
+      "authors": ["BrotatoMod"],
+      "compatible_mod_loader_version": ["6.2.0"],
+      "compatible_game_version": ["1.2.0.1"],
+      "config_defaults": {}
+    }
+  }
+}
