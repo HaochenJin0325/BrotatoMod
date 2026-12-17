@@ -14,4 +14,4 @@ func _init() -> void:
 		"singletons/run_data.gd"
 	]:
 		ModLoaderMod.install_script_extension(extensions_dir_path.plus_file(extension_path))
-	ModLoaderLog.info("Loaded; choose Hero Editor to fuse two unlocked characters for one run.", MOD_ID)
+	ModLoaderLog.info("Loaded; choose Hero Editor to fuse any available characters for one run.", MOD_ID)

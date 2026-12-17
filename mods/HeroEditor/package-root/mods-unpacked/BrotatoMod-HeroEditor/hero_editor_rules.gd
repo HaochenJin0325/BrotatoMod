@@ -34,7 +34,7 @@ static func make_editor_row() -> CharacterData:
 	character.my_id_hash = Keys.generate_hash(character.my_id)
 	Keys.hash_to_string[character.my_id_hash] = character.my_id
 	character.name = "Hero Editor"
-	character.description = "Choose two unlocked characters to fuse for this run."
+	character.description = "Choose any available characters to fuse for this run."
 	character.effects = []
 	character.item_appearances = []
 	character.wanted_tags = []

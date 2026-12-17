@@ -62,8 +62,6 @@ func _on_element_pressed(element: InventoryElement, inventory_player_index: int)
 func _open_hero_editor_dialog(player_index: int) -> void:
 	_hero_editor_parent_options.clear()
 	for character in ItemService.characters:
-		if not ProgressData.characters_unlocked.has(character.my_id_hash) and not DebugService.unlock_all_chars:
-			continue
 		if _get_item_disabled_update(character) != null:
 			continue
 		_hero_editor_parent_options.push_back(character)
@@ -92,7 +90,7 @@ func _open_hero_editor_dialog(player_index: int) -> void:
 	_hero_editor_scroll.add_child(_hero_editor_content)
 
 	var title := Label.new()
-	title.text = "选择两个已解锁角色，查看双方被动与合成结果。"
+	title.text = "选择两个可用角色，查看双方被动与合成结果。"
 	_hero_editor_content.add_child(title)
 
 	_hero_editor_parent_grid = GridContainer.new()
