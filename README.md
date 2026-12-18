@@ -6,6 +6,7 @@
 
 | 项目目录 | Mod ID | 当前包 | 功能 |
 | --- | --- | --- | --- |
+| `mods/EndlessSpeed/` | `BrotatoMod-EndlessSpeed` | 1.0.0 | [无尽模式加速](https://steamcommunity.com/sharedfiles/filedetails/?id=3858116567) 从第 21 波开始每波缩短 5 秒，第 26 波起保持 30 秒。 |
 | `mods/AllStartingWeapons/` | `BrotatoMod-AllStartingWeapons` | 1.1.0 | 在开局武器选择界面显示所有当前可用等级的武器，包括已启用 DLC 中的武器。仍遵守角色的近战/远程限制和内容可用性。 |
 | `mods/DiscountedRerolls/` | `BrotatoMod-DiscountedRerolls` | 1.0.1 | 商店刷新和升级刷新均按原价的 40% 收费（降低 60%），向下取整且最低为 0。 |
 | `mods/EvolutionPickup/` | `Local-EvolutionPickup` | 1.0.2 | 机械或异变进化值达到 3 后，自动吸附对应路线的进化果实；保留原 Workshop Mod 行为。 |

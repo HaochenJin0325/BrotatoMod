@@ -1,0 +1,17 @@
+{
+  "name": "EndlessSpeed",
+  "namespace": "BrotatoMod",
+  "version_number": "1.0.0",
+  "description": "Gradually accelerate Endless combat from wave 21 to double speed at wave 26.",
+  "website_url": "",
+  "dependencies": [],
+  "extra": {
+    "godot": {
+      "incompatibilities": [],
+      "authors": ["BrotatoMod"],
+      "compatible_mod_loader_version": ["6.2.0"],
+      "compatible_game_version": ["1.2.0.1", "1.2.0.6"],
+      "config_defaults": {}
+    }
+  }
+}
