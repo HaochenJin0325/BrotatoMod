@@ -33,8 +33,7 @@ static func make_editor_row() -> CharacterData:
 	character.my_id = "character_hero_editor"
 	character.my_id_hash = Keys.generate_hash(character.my_id)
 	Keys.hash_to_string[character.my_id_hash] = character.my_id
-	character.name = "Hero Editor"
-	character.description = "Choose any available characters to fuse for this run."
+	character.name = "角色融合" if TranslationServer.get_locale().begins_with("zh") else "Hero Fusion"
 	character.effects = []
 	character.item_appearances = []
 	character.wanted_tags = []
@@ -57,7 +56,7 @@ static func make_fusion(first: CharacterData, second: CharacterData) -> Characte
 	fusion.my_id = HERO_EDITOR_PREFIX + first.my_id + "__" + second.my_id
 	fusion.my_id_hash = Keys.generate_hash(fusion.my_id)
 	fusion.name = "%s + %s" % [TranslationServer.translate(first.name), TranslationServer.translate(second.name)]
-	fusion.description = "A temporary fusion of two characters."
+	fusion.item_appearances = _fusion_appearances(first, second)
 	fusion.effects = []
 	fusion.effects.append_array(first.effects)
 	fusion.effects.append_array(second.effects)
@@ -71,6 +70,25 @@ static func make_fusion(first: CharacterData, second: CharacterData) -> Characte
 	fusion.required_item_set = ""
 	fusion.unlocked_by_default = true
 	return fusion
+
+
+static func _fusion_appearances(first: CharacterData, second: CharacterData) -> Array:
+	# Keep the left character's eyes and the right character's mouth.
+	# For other shared slots, prefer the higher-priority accessory.
+	var result := []
+	var slots := {}
+	for part in first.item_appearances + second.item_appearances:
+		if part == null or result.has(part):
+			continue
+		var slot: int = part.position
+		if slot != ItemAppearanceData.Position.OTHER and slots.has(slot):
+			var index: int = slots[slot]
+			if slot == ItemAppearanceData.Position.MOUTH or (slot != ItemAppearanceData.Position.EYES and part.display_priority > result[index].display_priority):
+				result[index] = part
+		else:
+			slots[slot] = result.size()
+			result.append(part)
+	return result
 
 
 static func make_fusion_from_id(character_id: String) -> CharacterData:

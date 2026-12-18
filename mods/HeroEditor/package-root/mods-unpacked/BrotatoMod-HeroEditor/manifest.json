@@ -1,8 +1,8 @@
 {
   "name": "HeroEditor",
   "namespace": "BrotatoMod",
-  "version_number": "1.0.12",
-  "description": "Fuse any available characters for a single run.",
+  "version_number": "1.1.0",
+  "description": "Preview two characters side by side and fuse them for a single run.",
   "website_url": "",
   "dependencies": [],
   "extra": {
@@ -10,7 +10,7 @@
       "incompatibilities": [],
       "authors": ["BrotatoMod"],
       "compatible_mod_loader_version": ["6.2.0"],
-      "compatible_game_version": ["1.2.0.1"],
+      "compatible_game_version": ["1.2.0.1", "1.2.0.6"],
       "config_defaults": {}
     }
   }
